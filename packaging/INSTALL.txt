@@ -1,0 +1,42 @@
+UNLIMITED-SVG - ONE-CLICK PACKAGE
+=================================
+
+Converts an image (PNG, JPG, WEBP) into an editable SVG. Everything runs on
+your computer. The first start downloads the model (from Hugging Face) and
+the Python libraries, so it needs an internet connection and several GB of
+disk space. Later starts are quick and work offline.
+
+WINDOWS (Windows 10/11)
+  1. Install Python 3.12 from https://www.python.org/downloads/ and tick
+     "Add python.exe to PATH".
+  2. Extract this folder anywhere (not inside a zip viewer).
+  3. Double-click start-windows.bat.
+  The browser opens at http://127.0.0.1:7860/. Keep the black window open.
+  NVIDIA GPU: install the latest NVIDIA driver. The app then uses the GPU
+  automatically. Without an NVIDIA GPU it runs on the CPU, which is slow.
+
+macOS (Apple Silicon or Intel, macOS 12+)
+  1. Install Python 3.12 from https://www.python.org/downloads/macos/
+  2. Extract the zip. Double-click start-macos.command.
+  3. If macOS says the file is from an unidentified developer, right-click
+     it, choose Open, then Open again. (It is not code-signed.)
+  On Apple Silicon the app uses the GPU (MPS) when the model supports it.
+
+LINUX (x86-64, Ubuntu 22.04+ or similar)
+  1. Make sure python3 is installed: sudo apt install python3 python3-venv
+  2. Extract the archive, then in the folder run:  ./start-linux.sh
+     (If it does not run: chmod +x start-linux.sh first.)
+  NVIDIA GPU: install the NVIDIA driver; CUDA is then used automatically.
+
+TROUBLESHOOTING
+  - Port 7860 in use: run the launcher from a terminal with  --port 7861
+    (Windows: start-windows.bat is fixed to 7860; edit the file or use
+    python app\bootstrap.py --port 7861).
+  - Dependency install failed: check the internet connection and run the
+    launcher again. Setup resumes where it stopped.
+  - "Incomplete SVG": try a smaller or simpler image, or a lower temperature.
+  - Slow on CPU: expected. Use a machine with an NVIDIA GPU for speed.
+  - To reset everything, delete the app/.venv folder.
+
+Model: baidu/Unlimited-SVG (https://huggingface.co/baidu/Unlimited-SVG)
+License: see LICENSE.
